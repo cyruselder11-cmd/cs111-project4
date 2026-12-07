@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Budget Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><h1>Personal Budget Tracker</h1><p>Keep track of your income and spending.</p></header>
+    <section class="summary" aria-label="Budget summary">
+      <div><h2>Income</h2><p id="income">$0.00</p></div>
+      <div><h2>Expenses</h2><p id="expenses">$0.00</p></div>
+      <div><h2>Balance</h2><p id="balance">$0.00</p></div>
+    </section>
+    <section class="panel">
+      <h2>Add Transaction</h2>
+      <form id="transaction-form">
+        <label for="name">Transaction name</label>
+        <input id="name" type="text" placeholder="e.g. Groceries" required maxlength="80">
+        <label for="amount">Amount ($)</label>
+        <input id="amount" type="number" min="0.01" step="0.01" max="100000000" placeholder="0.00" required>
+        <label for="type">Type</label>
+        <select id="type"><option value="expense">Expense</option><option value="income">Income</option></select>
+        <label for="category">Category</label>
+        <select id="category"><option>Food</option><option>Rent</option><option>Transportation</option><option>Entertainment</option><option>Paycheck</option><option>Other</option></select>
+        <button type="submit">+ Add Transaction</button>
+      </form>
+      <p id="message" role="status"></p>
+    </section>
+    <section class="panel">
+      <h2>Transaction History</h2>
+      <p id="empty-message">No transactions yet.</p>
+      <ul id="transactions"></ul>
+      <button id="clear" class="clear" type="button">Clear All Transactions</button>
+    </section>
+  </main>
+</body>
+</html>
